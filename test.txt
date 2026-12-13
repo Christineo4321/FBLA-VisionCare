@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 testing my github connection!
+=======
+hello world!
+>>>>>>> f7117a8f6739c8ff9df582f273f526d0d9414e32
