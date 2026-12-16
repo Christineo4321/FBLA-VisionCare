@@ -1,26 +1,17 @@
 import flet as ft
+import theme
+from screens.welcome import welcome_screen
 
 
 def main(page: ft.Page):
-    counter = ft.Text("0", size=50, data=0)
+    page.title = "VisionCare Connect"
+    page.theme_mode = ft.ThemeMode.LIGHT
+    page.theme = theme.app_theme() 
 
-    def increment_click(e: ft.Event[ft.FloatingActionButton]):
-        counter.data += 1
-        counter.value = str(counter.data)
+    def get_started(e):
+        print("Get Started button clicked!")
 
-    page.floating_action_button = ft.FloatingActionButton(
-        icon=ft.Icons.ADD, key="increment", on_click=increment_click
-    )
-    page.add(
-        ft.SafeArea(
-            expand=True,
-            content=ft.Container(
-                content=counter,
-                alignment=ft.Alignment.CENTER,
-            ),
-        )
-    )
-
+    page.add(ft.SafeArea(expand=True, content= welcome_screen(get_started)))
 
 if __name__ == "__main__":
     ft.run(main)
