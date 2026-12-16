@@ -17,10 +17,13 @@ def welcome_screen(on_get_started) -> ft.Control:
     )
 
     start_button = ft.FilledButton("Get Started", on_click=on_get_started)
-    return ft.Column(
-        controls =[logo,app_name, starting_phrase, start_button],
-        alignment =ft.MainAxisAlignment.CENTER,
-        horizontal_alignment= ft.CrossAxisAlignment.CENTER,
-        spacing =20,
+    return ft.Container(
+        content=ft.Column(
+            controls= [logo, app_name, starting_phrase, start_button],
+            alignment = ft.MainAxisAlignment.CENTER,
+            horizontal_alignment =ft.CrossAxisAlignment.CENTER,
+            spacing = 20,
+        ),
+        alignment = ft.Alignment.CENTER,
         expand = True,
     )
